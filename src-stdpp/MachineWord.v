@@ -230,7 +230,8 @@ Proof.
   rewrite <- (Z2N.id (bv_unsigned w)) at 1.
   rewrite Z.testbit_of_N.
   intuition.
-  firstorder using bv_unsigned_in_range.
+  (* zmod port: firstorder cannot instantiate quantifiers over a primitive record (Zmod) *)
+  pose proof (bv_unsigned_in_range _ w); Lia.lia.
 Qed.
 
 Lemma N_of_digits_limit l :
